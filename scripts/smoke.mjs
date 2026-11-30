@@ -365,6 +365,26 @@ try {
     check('the file outside the root is untouched', !/hacked/.test(await readFile(outsideFlat, 'utf8')))
   }
 
+    // Junction fallback: creating a file symlink needs a privilege the runner may withhold,
+  // but a junction needs none and still gives a write-through target named <name>.md.
+  const jName = 'zz-junction-flat'
+  const jOutside = join(WORKSPACE, 'zz-outside-junction')
+  await mkdir(jOutside, { recursive: true })
+  let junctioned = true
+  try {
+    await symlink(jOutside, join(skillsDir, jName + '.md'), 'junction')
+  } catch (error) {
+    junctioned = false
+    console.log('  skip junction flat skill: ' + (error && error.code))
+  }
+  if (junctioned) {
+    const jSave = await post('/skill-scope/save', {
+      workspacePath: WORKSPACE, rootKey: 'project-dsh', name: jName, description: 'x', body: 'hacked'
+    })
+    check('400 on a flat name that is a junction out of the root', jSave.status === 400, jSave)
+    check('nothing written into the junction target', !existsSync(join(jOutside, 'SKILL.md')))
+  }
+
   const longName = 'zz-' + 'a'.repeat(80)
   const tooLong = await post('/skill-scope/save', {
     workspacePath: WORKSPACE, rootKey: 'project-dsh', name: longName, description: 'x', body: 'y'
