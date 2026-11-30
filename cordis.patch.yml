@@ -1,0 +1,6 @@
+# Bundle layer for dsh-skill-scope: one insert row mounting the plugin.
+# Mount it either from here (dsh.profile.bundles) or from the profile's own
+# cordis.patch.yml, never both - two Node halves collide on /skill-scope.
+- insert:
+    - id: skill-scope
+      name: 'dsh-skill-scope'

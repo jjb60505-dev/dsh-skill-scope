@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Skill Scope",
+    "description": "See which skills one DSH workspace actually loads, which skill wins a name collision, and create, edit, disable, move or remove them in place.",
+    "detail": "README.md"
+  }
+}

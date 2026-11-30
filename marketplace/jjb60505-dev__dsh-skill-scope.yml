@@ -1,0 +1,6 @@
+url: https://github.com/jjb60505-dev/dsh-skill-scope
+name: jjb60505-dev/dsh-skill-scope
+category: skill
+description:
+  en: List every skill root a DSH workspace loads, show which skill wins a name collision, and create, edit, disable, move or remove skills in place.
+  zh: 列出某个 DSH 工作区实际加载的全部技能根，标出同名冲突时生效的那一个，并可原地新建、编辑、停用、移动或移除技能。

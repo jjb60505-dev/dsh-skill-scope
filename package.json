@@ -1,0 +1,70 @@
+{
+  "name": "dsh-skill-scope",
+  "version": "0.6.0",
+  "description": "See which skills one DSH workspace actually loads, which skill wins a name collision, and add or remove skills in place.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "locale",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "PUBLISHING.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "skill",
+    "skills",
+    "skill-manager",
+    "workspace",
+    "cordis"
+  ],
+  "license": "MIT",
+  "author": "dsh-skill-scope contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jjb60505-dev/dsh-skill-scope.git"
+  },
+  "homepage": "https://github.com/jjb60505-dev/dsh-skill-scope#readme",
+  "bugs": {
+    "url": "https://github.com/jjb60505-dev/dsh-skill-scope/issues"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "scripts": {
+    "smoke": "node scripts/smoke.mjs",
+    "ui": "node scripts/ui-test.mjs",
+    "reload": "node scripts/reload.mjs",
+    "check": "node --check lib/client.js && node --check lib/index.js"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-context-menu"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "platforms": [
+        "win32"
+      ]
+    }
+  },
+  "icon": "./icon.svg"
+}
