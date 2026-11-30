@@ -1,0 +1,8 @@
+# Normalize line endings so the working tree and the tarball match on every OS.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.zip binary
+*.png binary
+*.jpg binary
+*.webp binary
