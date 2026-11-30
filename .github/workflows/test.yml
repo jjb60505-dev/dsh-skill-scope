@@ -1,0 +1,28 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax
+        run: |
+          node --check lib/index.js
+          node --check lib/client.js
+      - name: Host smoke (110 assertions)
+        run: node scripts/smoke.mjs
+      - name: Client UI (74 assertions)
+        run: node scripts/ui-test.mjs
+      - name: Package manifest
+        run: npm pack --dry-run
