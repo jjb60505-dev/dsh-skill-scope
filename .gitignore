@@ -1,0 +1,16 @@
+node_modules/
+*.bak
+*.bak-*
+*.v02.bak
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# release artifacts (never commit packaged builds)
+*.zip
+*.tgz
+*.tar.gz
+_unzip/
+dist/
